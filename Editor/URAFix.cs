@@ -699,7 +699,6 @@ public class URAFix : EditorWindow
 
     // ★ SVN 路径缓存：只在 OnEnable / 手动保存时解析一次，绝不在 OnGUI 里调用进程
     private string _svnExeResolved  = null;   // null = 未检测，"" = 未找到，其他 = 找到的路径
-    private bool   _svnResolveDone  = false;
 
     private static readonly string[] s_SvnCandidates =
     {
@@ -1008,7 +1007,6 @@ public class URAFix : EditorWindow
         _svnExePath    = EditorPrefs.GetString(PrefKey_SvnPath, "");
         wantsMouseMove = true;   // ★ 启用 MouseMove 事件，hover 实时响应
         // ★ SVN 检测只做一次，缓存结果，不在 OnGUI 里反复调进程
-        _svnResolveDone  = false;
         _svnExeResolved  = null;
         RefreshSvnCache();
     }
@@ -1017,7 +1015,6 @@ public class URAFix : EditorWindow
     private void RefreshSvnCache()
     {
         _svnExeResolved = ResolveSvnExe();
-        _svnResolveDone = true;
     }
 
     // ══════════════════════════════════════════════════════
@@ -2777,7 +2774,6 @@ public class URAFix : EditorWindow
         string currentObjId = null;
         int    currentClass = 0;
         string pendingGoRef = null;
-        string pendingName  = null;
         var    pendingProps  = new List<string>();
         string pendingScriptName = null;
 
@@ -2799,7 +2795,7 @@ public class URAFix : EditorWindow
 
                 currentClass = int.Parse(mHdr.Groups[1].Value);
                 currentObjId = mHdr.Groups[2].Value;
-                pendingGoRef = null; pendingName = null; pendingScriptName = null;
+                pendingGoRef = null; pendingScriptName = null;
                 pendingProps.Clear();
                 continue;
             }
