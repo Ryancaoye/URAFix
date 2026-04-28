@@ -1,0 +1,25 @@
+# Unity meta files for root-level assets (UPM generates its own)
+*.meta
+
+# IDE
+.vs/
+.idea/
+*.csproj
+*.sln
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temp
+*.tmp
+
+# AE project (not needed for plugin)
+*.aep
+
+# Original loose files (now under Editor/)
+/URAFix.cs
+/Icons/
+
+# Generated docx
+*.docx

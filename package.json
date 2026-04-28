@@ -1,0 +1,29 @@
+{
+  "name": "com.ryancaoye.urafix",
+  "version": "1.0.0",
+  "displayName": "URAFix",
+  "description": "Unity Animation Path Repair Expert — Automatically detect and fix broken AnimationClip path bindings caused by node renaming, hierarchy changes, or deletion in Prefabs.",
+  "unity": "2022.3",
+  "author": {
+    "name": "Ryancaoye",
+    "email": "liuyiran02@corp.netease.com",
+    "url": "https://github.com/Ryancaoye"
+  },
+  "keywords": [
+    "animation",
+    "animationclip",
+    "path",
+    "repair",
+    "fix",
+    "prefab",
+    "svn",
+    "editor",
+    "tool"
+  ],
+  "type": "tool",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Ryancaoye/URAFix.git"
+  }
+}
